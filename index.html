@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papu 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff5f6d, #ffc371);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.container {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  width: 90%;
+  max-width: 360px;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+/* Typing effect */
+#typing {
+  font-size: 18px;
+  min-height: 80px;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #00e676;
+  color: #000;
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+}
+
+#no {
+  background: #ff1744;
+  color: #fff;
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Valentine’s Day 💖</h1>
+
+  <div id="typing"></div>
+
+  <button id="yes" onclick="yesClicked()">YES</button>
+  <button id="no" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+</div>
+
+<script>
+// Typing animation
+const text = "Dear Papu 💕\n\nWill you always be my favorite sister? 😄";
+let index = 0;
+const typingDiv = document.getElementById("typing");
+
+function typeEffect() {
+  if (index < text.length) {
+    typingDiv.innerHTML += text[index] === "\n" ? "<br>" : text[index];
+    index++;
+    setTimeout(typeEffect, 50);
+  }
+}
+typeEffect();
+
+// YES click
+function yesClicked() {
+  confettiBlast();
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      font-size:22px;
+      padding:20px;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      animation: pop 1s ease;
+    ">
+      💕 Papu 💕<br><br>
+      You are not just my sister,<br>
+      you are my forever mine💖<br><br>
+      Love you always 😘
+    </div>
+  `;
+}
+
+// NO button逃
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+// Confetti effect
+function confettiBlast() {
+  for (let i = 0; i < 80; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
